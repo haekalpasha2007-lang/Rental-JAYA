@@ -1,0 +1,6 @@
+<?php
+require_once __DIR__ . '/../config/koneksi.php';
+if (!empty($_SESSION['admin_id'])) { header('Location: dashboard.php'); exit; }
+$err = $_SESSION['login_error'] ?? ''; unset($_SESSION['login_error']);
+?>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login Admin - RentalKu</title><link rel="stylesheet" href="../assets/css/admin-login.css"></head><body><main class="login-wrap"><a class="brand" href="../index.php">Rental<span>Ku.</span></a><section class="login-card"><div class="lock">⌑</div><p class="eyebrow">AREA PENGELOLA</p><h1>Login Admin</h1><p class="sub">Masuk untuk mengelola kendaraan dan penyewaan RentalKu.</p><?php if($err): ?><div class="error"><?= htmlspecialchars($err,ENT_QUOTES,'UTF-8') ?></div><?php endif; ?><form method="post" action="proses_login.php"><label>Username</label><input name="username" required autocomplete="username" placeholder="Masukkan username"><label>Password</label><input type="password" name="password" required autocomplete="current-password" placeholder="Masukkan password"><button type="submit">Masuk ke Dashboard →</button></form></section><a class="back" href="../index.php">← Kembali ke halaman pelanggan</a></main></body></html>
