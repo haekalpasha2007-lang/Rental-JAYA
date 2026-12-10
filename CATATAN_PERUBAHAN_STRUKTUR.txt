@@ -1,0 +1,18 @@
+RENTALKU - CATATAN PERUBAHAN STRUKTUR
+
+Perubahan yang dilakukan berdasarkan ZIP sumber:
+1. Memindahkan dashboard.php ke admin/dashboard.php.
+2. Memindahkan kendaraan.php, kategori.php, pelanggan.php, penyewaan.php, pembayaran.php, dan laporan.php ke folder admin/.
+3. Memperbarui require auth.php dan include header/footer pada tujuh halaman admin menggunakan __DIR__.
+4. Memperbarui tujuan redirect setelah login menjadi admin/dashboard.php (relatif dari folder admin).
+5. Memperbarui config/auth.php agar pengguna yang belum login diarahkan ke login.php di folder admin.
+6. Memperbarui path CSS dan JavaScript pada header/footer admin menjadi ../assets/.
+7. Memperbarui tautan logout menjadi logout.php karena file logout berada satu folder dengan halaman admin.
+
+Tidak ada perubahan pada struktur database atau proses booking pelanggan.
+Backup database tetap disimpan terpisah.
+
+PENTING:
+- Ekstrak folder RentalKu ini sebagai pengganti salinan kerja, jangan menimpa sebelum membuat backup folder lama.
+- Jalankan melalui http://localhost/rental/ dan akses admin melalui http://localhost/rental/admin/login.php
+- Perubahan path sudah disesuaikan secara tekstual, tetapi tetap lakukan pengujian di XAMPP untuk memastikan seluruh halaman dan aset berjalan sesuai kondisi database lokal.
