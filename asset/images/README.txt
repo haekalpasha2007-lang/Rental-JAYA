@@ -1,0 +1,1 @@
+Letakkan gambar hero di folder ini dengan nama mobil-kiri.png dan mobil-kanan.png. Foto kendaraan simpan di ../uploads/kendaraan/ dan isi path relatifnya pada kolom Path Foto di menu admin kendaraan. Jika belum ada foto, sistem menggunakan mobil-default.svg.
